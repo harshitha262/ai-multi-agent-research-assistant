@@ -1,0 +1,47 @@
+# ============================================================
+# Full-stack orchestration: backend (FastAPI) + frontend (Streamlit)
+# Usage (from the project root):
+#   docker compose -f docker/docker-compose.yml up --build
+# ============================================================
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    container_name: ai-assistant-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env
+    environment:
+      - DATABASE_URL=sqlite:////app/data/ai_assistant.db
+      - CHROMA_PERSIST_DIR=/app/vectorstore_data
+      - UPLOAD_DIR=/app/uploads
+      - REPORTS_DIR=/app/reports
+    volumes:
+      - backend_data:/app/data
+      - uploads_data:/app/uploads
+      - reports_data:/app/reports
+      - vectorstore_data:/app/vectorstore_data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: ai-assistant-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
+  uploads_data:
+  reports_data:
+  vectorstore_data:

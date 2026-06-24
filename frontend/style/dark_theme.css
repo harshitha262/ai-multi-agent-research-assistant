@@ -1,0 +1,162 @@
+/* ============================================================
+   AI Multi-Agent Research & Coding Assistant — Dark Theme
+   ------------------------------------------------------------
+   Design concept: "mission control" — a terminal-inspired dark
+   workspace where each of the six agents has its own consistent
+   accent color used everywhere (chat bubbles, dashboard cards,
+   analytics charts) so the agent that produced any given piece
+   of output is recognizable at a glance.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #0E1117;
+    --surface: #161B22;
+    --surface-alt: #1C2128;
+    --border: #30363D;
+    --text-primary: #E6EDF3;
+    --text-secondary: #8B949E;
+    --accent: #5EEAD4;
+
+    --agent-research: #60A5FA;
+    --agent-rag: #A78BFA;
+    --agent-coding: #34D399;
+    --agent-debug: #F87171;
+    --agent-general: #FBBF24;
+    --agent-tool: #2DD4BF;
+    --agent-planner: #F472B6;
+    --agent-quiz: #FBBF24;
+    --agent-report: #F472B6;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+}
+
+.stApp {
+    background-color: var(--bg);
+}
+
+h1, h2, h3 {
+    font-family: 'JetBrains Mono', monospace !important;
+    letter-spacing: -0.02em;
+}
+
+h1 { font-weight: 700 !important; }
+h2, h3 { font-weight: 500 !important; }
+
+[data-testid="stSidebar"] {
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+/* ---------- Generic card ---------- */
+.app-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+}
+
+/* ---------- Metric cards (Dashboard) ---------- */
+.metric-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+}
+.metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.metric-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* ---------- Agent badge taxonomy ---------- */
+.agent-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+.agent-research { background: rgba(96,165,250,0.15); color: var(--agent-research); border: 1px solid var(--agent-research); }
+.agent-rag      { background: rgba(167,139,250,0.15); color: var(--agent-rag); border: 1px solid var(--agent-rag); }
+.agent-coding   { background: rgba(52,211,153,0.15); color: var(--agent-coding); border: 1px solid var(--agent-coding); }
+.agent-debug    { background: rgba(248,113,113,0.15); color: var(--agent-debug); border: 1px solid var(--agent-debug); }
+.agent-general  { background: rgba(251,191,36,0.15); color: var(--agent-general); border: 1px solid var(--agent-general); }
+.agent-tool     { background: rgba(45,212,191,0.15); color: var(--agent-tool); border: 1px solid var(--agent-tool); }
+.agent-planner  { background: rgba(244,114,182,0.15); color: var(--agent-planner); border: 1px solid var(--agent-planner); }
+.agent-quiz     { background: rgba(251,191,36,0.15); color: var(--agent-quiz); border: 1px solid var(--agent-quiz); }
+.agent-report   { background: rgba(244,114,182,0.15); color: var(--agent-report); border: 1px solid var(--agent-report); }
+
+/* Chat bubble left-border picks up the same agent color */
+.chat-bubble {
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+.chat-bubble.border-research { border-left-color: var(--agent-research); }
+.chat-bubble.border-rag      { border-left-color: var(--agent-rag); }
+.chat-bubble.border-coding   { border-left-color: var(--agent-coding); }
+.chat-bubble.border-debug    { border-left-color: var(--agent-debug); }
+.chat-bubble.border-general  { border-left-color: var(--agent-general); }
+.chat-bubble.border-tool     { border-left-color: var(--agent-tool); }
+.chat-bubble.border-planner  { border-left-color: var(--agent-planner); }
+.chat-bubble.border-quiz     { border-left-color: var(--agent-quiz); }
+.chat-bubble.border-report   { border-left-color: var(--agent-report); }
+
+.chat-bubble-user {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+/* ---------- Buttons ---------- */
+.stButton > button {
+    background-color: var(--surface-alt);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+.stButton > button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.stButton > button[kind="primary"] {
+    background-color: var(--accent);
+    color: #0E1117;
+    border: none;
+    font-weight: 600;
+}
+
+/* ---------- Misc ---------- */
+hr { border-color: var(--border) !important; }
+
+.app-footer {
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-align: center;
+    padding-top: 24px;
+}

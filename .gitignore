@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# Uploaded files & generated artifacts (keep folder, ignore contents)
+uploads/*
+!uploads/.gitkeep
+reports/*
+!reports/.gitkeep
+vectorstore_data/*
+!vectorstore_data/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Docker
+*.pid
